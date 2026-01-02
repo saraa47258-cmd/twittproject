@@ -1,0 +1,38 @@
+# ملفات التكوين المحلية
+nitter.conf
+sessions.jsonl
+
+# مجلد الأرشيف
+archived_tweets/
+
+# ملفات Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# ملفات Nim
+nimcache/
+*.exe
+*.dll
+
+# ملفات IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ملفات نظام
+.DS_Store
+Thumbs.db
+
+# ملفات Docker
+.dockerignore
+
+# ملفات مؤقتة
+*.tmp
+*.log

@@ -1,0 +1,168 @@
+/* أنماط نظام الأرشيف */
+
+/* زر الأرشيف في navbar */
+.archive-nav-link {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 0 4px;
+  color: var(--fg_color);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.archive-nav-link:hover {
+  background: var(--bg_hover);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.archive-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.archive-stats {
+  margin: 20px 0;
+  padding: 10px;
+  background: var(--bg_panel);
+  border-radius: 8px;
+  color: var(--fg_color);
+}
+
+.archive-empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--fg_dark);
+}
+
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.archived-tweet {
+  background: var(--bg_panel);
+  border: 1px solid var(--dark_grey);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.archived-tweet:hover {
+  border-color: var(--grey);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.archive-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dark_grey);
+}
+
+.archive-user {
+  font-weight: 600;
+  color: var(--fg_color);
+}
+
+.archive-date {
+  font-size: 13px;
+  color: var(--fg_dark);
+}
+
+.archive-content {
+  margin: 12px 0;
+  line-height: 1.6;
+  color: var(--fg_color);
+}
+
+.view-original {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.view-original:hover {
+  text-decoration: underline;
+}
+
+.save-tweet-btn,
+.save-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.save-tweet-btn:hover,
+.save-btn:hover {
+  background: var(--accent_light);
+  transform: translateY(-1px);
+}
+
+.save-btn.saved {
+  background: var(--grey);
+  cursor: default;
+}
+
+.delete-btn {
+  background: var(--error_red);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.delete-btn:hover {
+  opacity: 0.8;
+}
+
+.archive-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.export-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.export-btn:hover {
+  background: var(--accent_light);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .archive-container {
+    padding: 12px;
+  }
+  
+  .archive-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+

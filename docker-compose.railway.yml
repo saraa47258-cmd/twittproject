@@ -1,0 +1,45 @@
+# ملف Docker Compose جاهز للنشر على Railway
+# استخدم هذا الملف بدلاً من docker-compose.yml عند النشر
+
+services:
+  nitter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nitter
+    ports:
+      - "8080:8080"  # بدون localhost للنشر
+    environment:
+      - REDIS_HOST=nitter-redis
+      - REDIS_PORT=6379
+    volumes:
+      - ./nitter.conf:/src/nitter.conf:ro
+      - ./sessions.jsonl:/src/sessions.jsonl:ro
+      - ./archived_tweets:/src/archived_tweets
+    depends_on:
+      nitter-redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: wget -nv --tries=1 --spider http://127.0.0.1:8080/ || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 2
+
+  nitter-redis:
+    image: redis:6-alpine
+    container_name: nitter-redis
+    command: redis-server --save 60 1 --loglevel warning
+    volumes:
+      - nitter-redis:/data
+    restart: unless-stopped
+    healthcheck:
+      test: redis-cli ping
+      interval: 30s
+      timeout: 5s
+      retries: 2
+      start_period: 10s
+
+volumes:
+  nitter-redis:
+
